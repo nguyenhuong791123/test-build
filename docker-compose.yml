@@ -1,0 +1,104 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: jprep_db
+    environment:
+      POSTGRES_DB: jprep_crm
+      POSTGRES_USER: jprep_user
+      POSTGRES_PASSWORD: jprep_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./be/database/init:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    networks:
+      - jprep_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jprep_user -d jprep_crm"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: jprep_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - jprep_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  be:
+    build:
+      context: ./be
+      dockerfile: Dockerfile
+    container_name: jprep_be
+    environment:
+      APP_ENV: local
+      APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: jprep_crm
+      DB_USERNAME: jprep_user
+      DB_PASSWORD: jprep_password
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      CACHE_DRIVER: redis
+      SESSION_DRIVER: redis
+      QUEUE_CONNECTION: redis
+      JWT_SECRET: jprep_jwt_secret_key_2024
+    volumes:
+      - ./be:/var/www/html
+      - /var/www/html/vendor
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - jprep_network
+    command: >
+      sh -c "composer install --no-interaction &&
+             php artisan key:generate --force &&
+             php artisan migrate --force &&
+             php artisan db:seed --force &&
+             php artisan serve --host=0.0.0.0 --port=8000"
+
+  fe:
+    build:
+      context: ./fe
+      dockerfile: Dockerfile
+    container_name: jprep_fe
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000/api
+    volumes:
+      - ./fe:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      - be
+    networks:
+      - jprep_network
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 3000"
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  jprep_network:
+    driver: bridge
