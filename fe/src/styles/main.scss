@@ -1,0 +1,387 @@
+@use 'variables' as *;
+
+// ベーススタイル
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: $font-size-base;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  color: $color-text-primary;
+  background-color: $color-background;
+  line-height: 1.6;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  &:hover {
+    color: $color-primary-dark;
+  }
+}
+
+// スクロールバー
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: $color-background;
+}
+::-webkit-scrollbar-thumb {
+  background: $color-border;
+  border-radius: 3px;
+  &:hover {
+    background: $color-text-secondary;
+  }
+}
+
+// ユーティリティクラス
+.text-primary { color: $color-primary; }
+.text-danger { color: $color-danger; }
+.text-warning { color: $color-warning; }
+.text-secondary { color: $color-text-secondary; }
+
+.bg-primary { background-color: $color-primary; }
+.bg-surface { background-color: $color-surface; }
+
+// バッジスタイル
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: $border-radius-badge;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  &--high, &--danger {
+    background-color: rgba($color-danger, 0.1);
+    color: $color-danger;
+  }
+  &--medium, &--warning {
+    background-color: rgba($color-warning, 0.1);
+    color: $color-warning;
+  }
+  &--low, &--success {
+    background-color: rgba($color-success, 0.1);
+    color: $color-success;
+  }
+  &--info {
+    background-color: rgba(#4A90D9, 0.1);
+    color: #4A90D9;
+  }
+  &--neutral {
+    background-color: rgba($color-text-secondary, 0.1);
+    color: $color-text-secondary;
+  }
+}
+
+// カードスタイル
+.card {
+  background-color: $color-surface;
+  border-radius: $border-radius-card;
+  box-shadow: $shadow-card;
+  border: 1px solid $color-border;
+  padding: 20px;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: $shadow-card-hover;
+  }
+}
+
+// ボタンスタイル
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: $border-radius-btn;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  font-family: $font-family-base;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  line-height: 1.4;
+
+  &--primary {
+    background-color: $color-primary;
+    color: white;
+    &:hover { background-color: $color-primary-dark; }
+  }
+  &--secondary {
+    background-color: $color-surface;
+    color: $color-text-primary;
+    border: 1px solid $color-border;
+    &:hover { background-color: $color-background; }
+  }
+  &--danger {
+    background-color: $color-danger;
+    color: white;
+    &:hover { background-color: darken($color-danger, 10%); }
+  }
+  &--sm {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+  &--lg {
+    padding: 12px 24px;
+    font-size: $font-size-base;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// フォームスタイル
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-label {
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: $color-text-primary;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  padding: 10px 12px;
+  border: 1px solid $color-border;
+  border-radius: $border-radius-btn;
+  font-size: $font-size-sm;
+  font-family: $font-family-base;
+  color: $color-text-primary;
+  background-color: $color-surface;
+  transition: border-color 0.2s;
+  width: 100%;
+  outline: none;
+
+  &:focus {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+  }
+
+  &::placeholder {
+    color: $color-text-secondary;
+  }
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+// テーブルスタイル
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $font-size-sm;
+
+  th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    color: $color-text-secondary;
+    background-color: $color-background;
+    border-bottom: 1px solid $color-border;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 12px;
+    border-bottom: 1px solid rgba($color-border, 0.6);
+    color: $color-text-primary;
+  }
+
+  tr:hover td {
+    background-color: rgba($color-primary, 0.03);
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+// ローディングスピナー
+.spinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba($color-primary, 0.2);
+  border-top-color: $color-primary;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// トースト通知
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 12px 20px;
+  border-radius: $border-radius-btn;
+  box-shadow: $shadow-card-hover;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  z-index: 9999;
+  animation: slideIn 0.3s ease;
+
+  &--success { background-color: $color-primary; color: white; }
+  &--error { background-color: $color-danger; color: white; }
+  &--warning { background-color: $color-warning; color: white; }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+// 空状態
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: $color-text-secondary;
+  text-align: center;
+
+  .empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.4;
+  }
+
+  h3 {
+    font-size: $font-size-lg;
+    margin-bottom: 8px;
+    color: $color-text-primary;
+  }
+
+  p {
+    font-size: $font-size-sm;
+  }
+}
+
+// ページネーション
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  padding: 16px 0;
+
+  .page-btn {
+    padding: 6px 12px;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-btn;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    background: $color-surface;
+    color: $color-text-primary;
+    transition: all 0.2s;
+
+    &:hover:not(:disabled) {
+      background: $color-background;
+    }
+
+    &.active {
+      background: $color-primary;
+      color: white;
+      border-color: $color-primary;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// モーダル
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal {
+  background: $color-surface;
+  border-radius: $border-radius-card;
+  box-shadow: $shadow-card-hover;
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid $color-border;
+
+    h2 {
+      font-size: $font-size-xl;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      cursor: pointer;
+      color: $color-text-secondary;
+      background: none;
+      border: none;
+      font-size: 20px;
+      transition: background 0.2s;
+
+      &:hover {
+        background: $color-background;
+        color: $color-text-primary;
+      }
+    }
+  }
+
+  &__body {
+    padding: 24px;
+  }
+
+  &__footer {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    padding: 16px 24px;
+    border-top: 1px solid $color-border;
+  }
+}
