@@ -20,6 +20,7 @@ WORKDIR /var/www/html
 
 COPY . .
 
-RUN composer install --no-interaction --prefer-dist --optimize-autoloader 2>/dev/null || true
+RUN chmod +x artisan && \
+    composer install --no-interaction --prefer-dist --optimize-autoloader --no-blocking 2>/dev/null || true
 
 EXPOSE 8000

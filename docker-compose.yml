@@ -71,7 +71,30 @@ services:
     networks:
       - jprep_network
     command: >
-      sh -c "composer install --no-interaction &&
+      sh -c "mkdir -p /var/www/html/bootstrap/cache &&
+             chmod -R 777 /var/www/html/bootstrap/cache &&
+             chmod -R 777 /var/www/html/storage &&
+             cp /var/www/html/.env.example /var/www/html/.env 2>/dev/null || (
+               echo 'APP_NAME=JPREP' > /var/www/html/.env &&
+               echo 'APP_ENV=local' >> /var/www/html/.env &&
+               echo 'APP_KEY=' >> /var/www/html/.env &&
+               echo 'APP_DEBUG=true' >> /var/www/html/.env &&
+               echo 'APP_URL=http://localhost:8000' >> /var/www/html/.env &&
+               echo 'DB_CONNECTION=pgsql' >> /var/www/html/.env &&
+               echo 'DB_HOST=db' >> /var/www/html/.env &&
+               echo 'DB_PORT=5432' >> /var/www/html/.env &&
+               echo 'DB_DATABASE=jprep_crm' >> /var/www/html/.env &&
+               echo 'DB_USERNAME=jprep_user' >> /var/www/html/.env &&
+               echo 'DB_PASSWORD=jprep_password' >> /var/www/html/.env &&
+               echo 'REDIS_HOST=redis' >> /var/www/html/.env &&
+               echo 'REDIS_PORT=6379' >> /var/www/html/.env &&
+               echo 'CACHE_DRIVER=redis' >> /var/www/html/.env &&
+               echo 'SESSION_DRIVER=redis' >> /var/www/html/.env &&
+               echo 'QUEUE_CONNECTION=redis' >> /var/www/html/.env &&
+               echo 'JWT_SECRET=jprep_jwt_secret_key_2024' >> /var/www/html/.env
+             ) &&
+             composer install --no-interaction --no-blocking &&
+             php artisan package:discover --ansi &&
              php artisan key:generate --force &&
              php artisan migrate --force &&
              php artisan db:seed --force &&
