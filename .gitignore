@@ -1,0 +1,23 @@
+# 環境設定ファイル（機密情報を含む）
+be/.env
+e/.env
+
+# Laravel ログ
+be/storage/logs/
+be/storage/framework/cache/
+be/storage/framework/sessions/
+be/storage/framework/views/
+
+# Vite キャッシュ・ビルド成果物
+fe/.vite/
+fe/dist/
+
+# Node modules
+fe/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ゴミファイル（不正なファイル名）
+fe/src/views/H fe/src/views/HouseholdsView.vue
