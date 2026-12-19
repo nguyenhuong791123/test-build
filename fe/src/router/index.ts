@@ -31,4 +31,74 @@ const routes = [
   },
   {
     path: '/households',
-    name: 'householdsFILE: fe/src/router/index.ts
+    name: 'households',
+    component: HouseholdsView,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/households/:id',
+    name: 'household-detail',
+    component: HouseholdDetailView,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/leads',
+    name: 'leads',
+    component: LeadsView,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/trials',
+    name: 'trials',
+    component: TrialsView,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/attendance',
+    name: 'attendance',
+    component: AttendanceView,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/churn',
+    name: 'churn',
+    component: ChurnView,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/knowledge',
+    name: 'knowledge',
+    component: KnowledgeView,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/line-chat',
+    name: 'line-chat',
+    component: LineChatView,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/settings',
+    name: 'settings',
+    component: SettingsView,
+    meta: { requiresAuth: true },
+  },
+]
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes,
+})
+
+router.beforeEach((to, _from, next) => {
+  const authStore = useAuthStore()
+  if (to.meta.requiresAuth && !authStore.isAuthenticated) {
+    next('/login')
+  } else if (to.path === '/login' && authStore.isAuthenticated) {
+    next('/dashboard')
+  } else {
+    next()
+  }
+})
+
+export default router
