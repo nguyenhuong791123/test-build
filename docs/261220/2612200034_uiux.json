@@ -1,0 +1,2217 @@
+{
+  "generated_at": "2026-12-20T00:34:55+09:00",
+  "materials": [
+    "docs/261220/2612200018_proposal.md"
+  ],
+  "design_preferences": {
+    "mode": "Light Mode",
+    "framework": "Tailwind CSS",
+    "style_sheet_strategy": "Sass/SCSS"
+  },
+  "company_homepage": {
+    "url": "https://jprep.jp/",
+    "summary": "# J PREP ホームページ UI/UX設計参考情報まとめ\n\n## 企業名\n**J PREP**（株式会社 J PREP）\n\n---\n\n## 事業・製品\n英語教育に特化した学習機関。以下4つのプログラムを展開：\n\n| プログラム | 対象 | 内容 |\n|---|---|---|\n| 英語塾 J PREP | 小5〜高3 | 4技能＋論理思考、難関大・海外進学対応 |\n| J PREP Kids | 小1〜小4 | 対面＋アプリのハイブリッド学習 |\n| J PREP A＋ | 小1〜小6 | 放課後英語学童、オール・イングリッシュ |\n| Sunnyside | 2〜6歳 | 認可外保育施設、英語幼児園 |\n\n---\n\n## 主な対象顧客\n- **未就学児〜高校3年生の子どもを持つ保護者**\n- 国内外の大学進学を目指す中高生\n- 子どもの英語教育に積極的な教育熱心な家庭\n\n---\n\n## ブランドの色・書体・写真や図の雰囲気\n- **色調**：不明（ページ本文からカラーコード・配色情報は読み取れず）\n- **書体**：不明\n- **写真・図の雰囲気**：ギャラリーセクションが存在することは確認できるが、具体的な画像の内容・トーンは不明。ただし「楽しい」「自然に学ぶ」という言葉からポジティブ・明るい雰囲気が想定される\n\n---\n\n## 信頼感・操作性に関する特徴\n\n### 信頼感\n- 代表・斉藤淳氏のイェール大学Ph.D.取得・助教授歴などの**強力な学術的権威性**を明示\n- 衆議院議員経験、日経・経済図書文化賞受賞など**社会的実績**を詳細に記載\n- 複数のベストセラー著書を掲載し、**外部への発信力・専門性**を強調\n- 応用言語学に基づくカリキュラムと明記し、**科学的根拠**をアピール\n- ミッションステートメントを日英バイリンガルで掲載し、**グローバル志向と理念の透明性**を示す\n\n### ナビゲーション・操作性\n- メニュー構成はシンプル：4プログラム＋会社概要＋お問い合わせ\n- 各プログラムに独立したTOPページへのリンクあり（階層構造が明確）\n- ハンバーガーメニュー的な「CLOSE」ボタンの存在からモバイル対応が示唆される\n\n---\n\n## 総評（設計上の示唆）\n教育×信頼×グローバルを軸にしたブランド。**権威性・実績訴求が強く**、保護者の安心感を重視したUI設計が適切。対象年齢が幅広いため、プログラム別の**導線の明確な分岐**が重要。"
+  },
+  "brief": "3076a91fc1086f2e",
+  "selected": "pattern_1",
+  "domain_analysis": {
+    "detected_industry": "EdTech・教育サービス（学習塾・英語教育）× SaaS業務システム（CRM・AI分析プラットフォーム）",
+    "target_users": [
+      "校舎スタッフ・講師（自校舎データ操作・生徒管理・タスク処理）",
+      "校舎管理者・校舎長・受付（校舎単位のKPI確認・リード管理・体験入塾フロー管理）",
+      "経営層（全校舎横断KPI・退塾予兆アラート・売上分析）",
+      "保護者（LINE経由での自世帯情報確認・連絡・予約）"
+    ],
+    "referenced_sources": [
+      {
+        "name": "Salesforce Lightning Design System",
+        "applied_points": "世帯（Household）360ビューの3カラムレイアウト設計、タイムライン型コンタクト履歴、フォーム・承認フロー・ステータス管理バッジ、RBAC権限表示の設計に採用。複雑な多対多データ（世帯⇔保護者⇔生徒⇔校舎）の情報階層整理に活用。"
+      },
+      {
+        "name": "SaaSFrame",
+        "applied_points": "カンバン式リード管理パイプライン、ダッシュボードのKPIカード配置、フィルタリング・ソート可能な一覧テーブル、バッジ・タグ・トースト通知などBtoB SaaS標準コンポーネントのパターンを参照。"
+      },
+      {
+        "name": "Mobbin（Education / CRM カテゴリ）",
+        "applied_points": "体験→入塾ファネルの画面フロー設計、LINE連携チャット画面のUXフロー、オンボーディングおよびタスク自動生成のワークフロー遷移パターンに活用。"
+      },
+      {
+        "name": "Screenlane（EdTech・進捗管理UIカテゴリ）",
+        "applied_points": "退塾予兆スコアの視覚化（プログレスバー・リスクゲージ）、AIによる次善アクション提案カード、SHAPスコア解説UIの設計に参照。学習進捗の可視化パターンを転用。"
+      },
+      {
+        "name": "SANKOU!（日本向けWebデザインリファレンス）",
+        "applied_points": "日本語フォント可読性・情報密度の調整、保護者・スタッフ向け安心感のある配色・余白設計、ナビゲーション構造の明快さ（業務用途での迷いのない動線）に反映。"
+      },
+      {
+        "name": "Stripe Dashboard Design",
+        "applied_points": "AI予兆スコア・KPIチャートの高視認性レイアウト、監査ログ・PII閲覧履歴の表示パターン、エラー・確認モーダルの誤操作防止UXデザインに参照。"
+      },
+      {
+        "name": "J PREP 公式サイト（ブランドリファレンス）",
+        "applied_points": "グローバル志向・学術的権威性・保護者への信頼感を重視した配色選定（誠実・明るく知的なトーン）。英語教育ブランドとしてのクリーンで洗練された印象をCRM管理画面にも継承。ポジティブ・明るい写真雰囲気から淡くあたたかいアクセントカラーを採用。"
+      }
+    ],
+    "ux_principles": [
+      "世帯（Household）ファーストの情報設計：生徒単体ではなく世帯を起点にした情報階層で、兄弟・保護者・複数ブランド在籍を俯瞰できるよう設計する",
+      "プログレッシブ・ディスクロージャー：複雑な業務情報（予兆スコア・SHAP解説・RAG結果）は段階的に開示し、スタッフの認知負荷を最小化する",
+      "AIアシスタンスの透明性：LightGBM予測スコアとSHAP根拠を視覚的に並列表示し、担当者がAI判断を検証・上書きできる設計（Human-in-the-Loop）",
+      "ゼロ離脱・ワンクリック化：次善アクション（NBA）はワンクリックでタスク化できる即時操作設計により、担当者の手動作業コストを最小化",
+      "誤操作防止と確認フロー：退塾処理・個人情報マスキング解除・重複統合など高影響操作には必ず確認モーダルと理由入力を挟む",
+      "チャネル統合の一元表示：LINE・Web・電話・対面の全コンタクト履歴をタイムライン形式で統合し、担当者交代時の情報断絶を防ぐ",
+      "RBACに基づく情報スコーピング：ロールに応じて表示データを自動フィルタリングし、権限外データへの誤アクセスをUI層でも防止する",
+      "モバイルファーストのアクセシビリティ：スタッフが校舎現場でスマートフォン利用することを想定し、タップターゲット・フォントサイズ・コントラスト比をWCAG AA準拠で設計"
+    ]
+  },
+  "design_patterns": [
+    {
+      "id": "pattern_1",
+      "name": "モダンSaaS・トラスト・ブルー（推奨案）",
+      "concept": "J PREPのグローバル志向・学術的権威性・保護者への信頼感を体現するデザイン。誠実で知的な深みのあるネイビー×クリーンホワイトをベースに、AIインサイト部分をアクセントティールで強調。SalesforceやStripeに代表されるBtoB CRM標準の信頼感を日本向けに調整し、スタッフから経営層まで幅広いロールで違和感なく使用できる。左サイドバー＋トップヘッダーのデュアルナビで機能階層を明確化。",
+      "inspired_by": "Salesforce Lightning Design System, Stripe Dashboard, SANKOU!",
+      "theme_mode": "light",
+      "color_palette": {
+        "primary": "#1A3E72",
+        "secondary": "#0F9B8E",
+        "background": "#F4F6F9",
+        "surface": "#FFFFFF",
+        "text_primary": "#1A2033",
+        "text_secondary": "#5A6882",
+        "border": "#D6DDE8",
+        "success": "#1E8A5E",
+        "warning": "#D97706",
+        "danger": "#C0392B"
+      },
+      "typography": {
+        "font_family": "Noto Sans JP, Inter, sans-serif",
+        "heading_style": "font-weight: 700; letter-spacing: -0.01em; 日本語見出しは游ゴシック体風の重厚感",
+        "density": "comfortable"
+      },
+      "visual_style": {
+        "border_radius": "8px（カード）/ 6px（ボタン）/ 4px（バッジ）",
+        "shadow": "subtle（box-shadow: 0 1px 4px rgba(0,0,0,0.08)）",
+        "navigation_layout": "dual_nav"
+      }
+    },
+    {
+      "id": "pattern_2",
+      "name": "ミニマル・クリーン・エデュケーション（教育現場特化案）",
+      "concept": "J PREP公式サイトの「楽しい・自然に学ぶ」ポジティブ雰囲気をCRM管理画面に持ち込んだ案。余白を広く取り、情報密度を抑えることで講師・スタッフが直感的に操作できる。暖かみのあるオフホワイト×サンシャインイエロー×ソフトコーラルで明るく親しみやすい印象を与え、保護者向け画面と統一感を持たせる。トップナビゲーションのみのシンプルな構造でモバイル操作にも最適。",
+      "inspired_by": "Screenlane（EdTech）, Mobbin（Education）, J PREP公式サイトブランドトーン",
+      "theme_mode": "light",
+      "color_palette": {
+        "primary": "#F5A623",
+        "secondary": "#E8664E",
+        "background": "#FAFAF7",
+        "surface": "#FFFFFF",
+        "text_primary": "#2D2D2D",
+        "text_secondary": "#767676",
+        "border": "#E8E5DF",
+        "success": "#4CAF7D",
+        "warning": "#F5A623",
+        "danger": "#E8664E"
+      },
+      "typography": {
+        "font_family": "Noto Sans JP, Poppins, sans-serif",
+        "heading_style": "font-weight: 600; 丸みと親しみやすさを重視、やや大きめのサイズ設定",
+        "density": "spacious"
+      },
+      "visual_style": {
+        "border_radius": "16px（カード）/ 24px（ボタン）/ 8px（バッジ）",
+        "shadow": "elevated（box-shadow: 0 4px 16px rgba(0,0,0,0.10)）",
+        "navigation_layout": "top_navbar"
+      }
+    },
+    {
+      "id": "pattern_3",
+      "name": "エンタープライズ高密度・データドリブン（経営層・分析特化案）",
+      "concept": "全校舎KPIリアルタイム可視化・退塾予兆分析・RAG検索など複雑な情報を一画面に凝縮して提示することを最優先とした案。グレースケールをベースに数値・グラフを際立たせ、AIインサイトはアンバーでアラート感を演出。チャートエリアを大きく確保し、KPIカード・スパークライン・フィルターを高密度に配置。サイドバーは折りたたみ可能でスクリーン領域を最大化。経営層・分析担当者が大型モニターで俯瞰するユースケースに最適。",
+      "inspired_by": "SaaSFrame（エンタープライズダッシュボード）, Stripe Dashboard, Page Flows",
+      "theme_mode": "light",
+      "color_palette": {
+        "primary": "#2563EB",
+        "secondary": "#D97706",
+        "background": "#F1F5F9",
+        "surface": "#FFFFFF",
+        "text_primary": "#0F172A",
+        "text_secondary": "#475569",
+        "border": "#CBD5E1",
+        "success": "#16A34A",
+        "warning": "#D97706",
+        "danger": "#DC2626"
+      },
+      "typography": {
+        "font_family": "Noto Sans JP, IBM Plex Sans, monospace（数値部分）",
+        "heading_style": "font-weight: 700; tabular-nums; 数値は等幅フォントで桁揃え",
+        "density": "compact"
+      },
+      "visual_style": {
+        "border_radius": "4px（カード）/ 4px（ボタン）/ 2px（バッジ）",
+        "shadow": "flat（border: 1px solid #CBD5E1 のみ、影なし）",
+        "navigation_layout": "left_sidebar"
+      }
+    },
+    {
+      "id": "pattern_4",
+      "name": "ハイコントラスト・ダークモード・AIファースト（深夜シフト・アクセシビリティ対応案）",
+      "concept": "AIによる退塾予兆スコア・NBAアクション提案・RAGナレッジ検索をメイン機能として前面に押し出したダークテーマ案。深夜・早朝シフトのスタッフ目線でのアイ疲労軽減と、WCAG AAA準拠のコントラスト比確保を両立。AIインサイトカードはネオン系グリーンでサイバネティックな「知的システム感」を演出しつつ、過度な派手さを抑えたプロフェッショナル仕上げ。アクセシビリティ重視ユーザーや視覚障害配慮が求められる場面に対応。",
+      "inspired_by": "Dribbble（Dark Dashboard トレンド）, Figma Design System, Mobbin（AI App）",
+      "theme_mode": "dark",
+      "color_palette": {
+        "primary": "#6366F1",
+        "secondary": "#10B981",
+        "background": "#0F1117",
+        "surface": "#1C1F2E",
+        "text_primary": "#F1F5F9",
+        "text_secondary": "#94A3B8",
+        "border": "#2D3348",
+        "success": "#10B981",
+        "warning": "#F59E0B",
+        "danger": "#F43F5E"
+      },
+      "typography": {
+        "font_family": "Noto Sans JP, Inter, sans-serif",
+        "heading_style": "font-weight: 600; letter-spacing: 0.02em; ライトテキストのためやや字間を広げ可読性確保",
+        "density": "comfortable"
+      },
+      "visual_style": {
+        "border_radius": "10px（カード）/ 8px（ボタン）/ 6px（バッジ）",
+        "shadow": "elevated（box-shadow: 0 4px 24px rgba(0,0,0,0.5)）",
+        "navigation_layout": "left_sidebar"
+      }
+    },
+    {
+      "id": "pattern_5",
+      "name": "日本向け親和型・ウォームグレー・安心設計（保護者・現場スタッフ共用案）",
+      "concept": "J PREPが対象とする教育熱心な保護者層・校舎受付スタッフが直感的に操作できる、SANKOU!参照の日本市場最適化デザイン。ウォームグレー×モスグリーンのナチュラルな組み合わせで安心感と親しみを演出。情報密度はミディアムで、フォント大きめ・アイコン明示・ラベル省略なしの分かりやすさ優先。LINE連携チャット画面との色調連続性を意識したグリーン系アクセント採用。タイポグラフィは游ゴシック相当の読みやすさを重視し、高齢保護者にも対応。",
+      "inspired_by": "SANKOU!（日本向け親和型）, Mobbin（LINE / メッセージングUI）, Nicely Done（教育・ウェルネス）",
+      "theme_mode": "light",
+      "color_palette": {
+        "primary": "#3D7A5A",
+        "secondary": "#6B8F71",
+        "background": "#F7F5F2",
+        "surface": "#FFFFFF",
+        "text_primary": "#2C2C2C",
+        "text_secondary": "#666666",
+        "border": "#E0DBD4",
+        "success": "#3D7A5A",
+        "warning": "#C87941",
+        "danger": "#B53A2F"
+      },
+      "typography": {
+        "font_family": "Noto Sans JP, 'Hiragino Kaku Gothic ProN', sans-serif",
+        "heading_style": "font-weight: 700; line-height: 1.6; 日本語優先設定、ゆとりある行間で読みやすさ最大化",
+        "density": "comfortable"
+      },
+      "visual_style": {
+        "border_radius": "12px（カード）/ 8px（ボタン）/ 6px（バッジ）",
+        "shadow": "subtle（box-shadow: 0 2px 8px rgba(0,0,0,0.07)）",
+        "navigation_layout": "left_sidebar"
+      }
+    }
+  ],
+  "ui_components_catalog": {
+    "buttons": [
+      {
+        "variant": "primary",
+        "usage": "主要アクション（保存・登録・送信・確定）",
+        "states": [
+          "default",
+          "hover",
+          "active",
+          "disabled",
+          "loading"
+        ]
+      },
+      {
+        "variant": "secondary",
+        "usage": "補助アクション（キャンセル・戻る・編集）",
+        "states": [
+          "default",
+          "hover",
+          "active",
+          "disabled"
+        ]
+      },
+      {
+        "variant": "danger",
+        "usage": "破壊的操作（削除・退塾処理・強制終了）",
+        "states": [
+          "default",
+          "hover",
+          "active",
+          "disabled"
+        ]
+      },
+      {
+        "variant": "ghost",
+        "usage": "低優先アクション（詳細表示・エクスポート・フィルタリセット）",
+        "states": [
+          "default",
+          "hover",
+          "active",
+          "disabled"
+        ]
+      },
+      {
+        "variant": "icon_button",
+        "usage": "アイコンのみ操作（編集・削除・コピー・展開）",
+        "states": [
+          "default",
+          "hover",
+          "active",
+          "disabled"
+        ]
+      }
+    ],
+    "modals": [
+      {
+        "type": "confirm_delete",
+        "size": "sm",
+        "elements": [
+          "header（警告アイコン＋タイトル）",
+          "body（削除対象名・影響範囲の説明）",
+          "footer_actions（キャンセル・削除確認ボタン）"
+        ]
+      },
+      {
+        "type": "form_modal",
+        "size": "lg",
+        "elements": [
+          "header（タイトル＋閉じるボタン）",
+          "body（フォームコントロール群）",
+          "footer_actions（キャンセル・保存ボタン）"
+        ]
+      },
+      {
+        "type": "detail_drawer",
+        "size": "lg",
+        "elements": [
+          "header（タイトル＋閉じるボタン）",
+          "body（詳細情報・タイムライン）",
+          "footer_actions（編集・閉じるボタン）"
+        ]
+      },
+      {
+        "type": "ai_suggestion_modal",
+        "size": "md",
+        "elements": [
+          "header（AIアイコン＋提案タイトル）",
+          "body（SHAP解説・提案アクション一覧）",
+          "footer_actions（タスク化・却下ボタン）"
+        ]
+      },
+      {
+        "type": "duplicate_merge_modal",
+        "size": "lg",
+        "elements": [
+          "header（名寄せ確認）",
+          "body（左右比較レイアウト・差分ハイライト）",
+          "footer_actions（統合実行・個別保持・キャンセル）"
+        ]
+      }
+    ],
+    "form_controls": [
+      "text_input",
+      "select",
+      "multi_select",
+      "date_picker",
+      "date_range_picker",
+      "checkbox",
+      "radio",
+      "toggle",
+      "file_upload",
+      "textarea",
+      "phone_input",
+      "search_input",
+      "autocomplete",
+      "rich_text_editor"
+    ],
+    "feedback": [
+      "toast_notification（成功・警告・エラー・情報）",
+      "inline_validation（リアルタイムエラー・成功メッセージ）",
+      "empty_state（データなし・検索結果ゼロ・初回利用促進）",
+      "skeleton_loader（カード・テーブル・タイムライン）",
+      "progress_bar（ステップフォーム・インポート進捗）",
+      "alert_banner（退塾リスク警告・システム通知）",
+      "badge（ステータス・ロール・ブランドタグ）",
+      "tooltip（補足説明・AI説明・アイコン説明）"
+    ]
+  },
+  "screens": [
+    {
+      "id": "dashboard",
+      "name": "経営ダッシュボード",
+      "screen_type": "dashboard",
+      "route": "/dashboard",
+      "layout": "sidebar_with_header",
+      "components": [
+        {
+          "id": "kpi_enrollment_rate",
+          "type": "kpi_card",
+          "label": "体験→入塾成約率",
+          "props": {
+            "data_type": "number",
+            "options": [
+              "前月比",
+              "目標値75%との比較"
+            ],
+            "validation": "",
+            "placeholder": ""
+          }
+        },
+        {
+          "id": "kpi_churn_rate",
+          "type": "kpi_card",
+          "label": "退塾率（全校舎）",
+          "props": {
+            "data_type": "number",
+            "options": [
+              "前月比",
+              "ブランド別内訳"
+            ],
+            "validation": "",
+            "placeholder": ""
+          }
+        },
+        {
+          "id": "kpi_active_students",
+          "type": "kpi_card",
+          "label": "在籍生徒数（全校舎）",
+          "props": {
+            "data_type": "number",
+            "options": [
+              "ブランド別（Sunnyside・Kids A+・J PREP）"
+            ],
+            "validation": "",
+            "placeholder": ""
+          }
+        },
+        {
+          "id": "kpi_new_leads",
+          "type": "kpi_card",
+          "label": "今月新規リード数",
+          "props": {
+            "data_type": "number",
+            "options": [
+              "前月比",
+              "校舎別内訳"
+            ],
+            "validation": "",
+            "placeholder": ""
+          }
+        },
+        {
+          "id": "chart_enrollment_trend",
+          "type": "chart",
+          "label": "入塾・退塾トレンド（月別推移）",
+          "props": {
+            "data_type": "number",
+            "options": [
+              "折れ線グラフ",
+              "ブランド別フィルター",
+              "校舎別フィルター"
+            ],
+            "validation": "",
+            "placeholder": ""
+          }
+        },
+        {
+          "id": "chart_churn_risk_distribution",
+          "type": "chart",
+          "label": "退塾リスク分布（高・中・低）",
+          "props": {
+            "data_type": "number",
+            "options": [
+              "ドーナツグラフ",
+              "校舎別フィルター"
+            ],
+            "validation": "",
+            "placeholder": ""
+          }
+        },
+        {
+          "id": "alert_panel",
+          "type": "tabs",
+          "label": "アラート・タスクパネル",
+          "props": {
+            "data_type": "string",
+            "options": [
+              "未対応アラート",
+              "本日のタスク",
+              "未読LINEメッセージ"
+            ],
+            "validation": "",
+            "placeholder": ""
+          }
+        },
+        {
+          "id": "brand_filter",
+          "type": "filter_panel",
+          "label": "ブランド・校舎フィルター",
+          "props": {
+            "data_type": "enum",
+            "options": [
+              "全校舎",
+              "Sunnyside",
+              "Kids A+",
+              "J PREP"
+            ],
+            "validation": "",
+            "placeholder": ""
+          }
+        }
+      ],
+      "modals": [],
+      "actions": [
+        {
+          "id": "export_dashboard",
+          "label": "CSVエクスポート",
+          "type": "export",
+          "variant": "ghost"
+        },
+        {
+          "id": "navigate_churn_list",
+          "label": "退塾リスク一覧を見る",
+          "type": "navigate",
+          "variant": "secondary"
+        }
+      ],
+      "transitions": [
+        {
+          "trigger": "navigate_churn_list",
+          "target_screen_id": "churn_prediction",
+          "condition": "ボタンクリック時"
+        },
+        {
+          "trigger": "alert_panel_item_click",
+          "target_screen_id": "household_360",
+          "condition": "アラート項目クリック時"
+        }
+      ]
+    },
+    {
+      "id": "household_360",
+      "name": "Household 360ビュー",
+      "screen_type": "detail",
+      "route": "/households/:id",
+      "layout": "split_pane",
+      "components": [
+        {
+          "id": "household_summary",
+          "type": "kpi_card",
+          "label": "世帯サマリー（世帯名・保護者・在籍ブランド・校舎）",
+          "props": {
+            "data_type": "string",
+            "options": [],
+            "validation": "",
+            "placeholder": ""
+          }
+        },
+        {
+          "id": "members_list",
+          "type": "table",
+          "label": "世帯メンバー一覧（保護者・生徒）",
+          "props": {
+            "data_type": "string",
+            "columns": [
+              "氏名",
+              "役割（保護者/生徒）",
+              "ブランド",
+              "校舎",
+              "在籍ステータス",
+              "退塾リスク"
+            ],
+            "validation": "",
+            "placeholder": ""
+          }
+        },
+        {
+          "id": "contact_timeline",
+          "type": "tabs",
+          "label": "コンタクト履歴タイムライン",
+          "props": {
+            "data_type": "string",
+            "options": [
+              "全て",
+              "電話",
+              "LINE",
+              "Web",
+              "来校",
+              "タスク"
+            ],
+            "validation": "",
+            "placeholder": ""
+          }
+        },
+        {
+          "id": "task_alert_panel",
+          "type": "tabs",
+          "label": "タスク・アラートパネル",
+          "props": {
+            "data_type": "string",
+            "options": [
+              "未完了タスク",
+              "AIアラート",
+              "次善アクション提案"
+            ],
+            "validation": "",
+            "placeholder": ""
+          }
+        },
+        {
+          "id": "churn_risk_indicator",
+          "type": "badge",
+          "label": "退塾リスクスコア（SHAP解説付き）",
+          "props": {
+            "data_type": "number",
+            "options": [
+              "高リスク",
+              "中リスク",
+              "低リスク"
+            ],
+            "validation": "",
+            "placeholder": ""
+          }
+        }
+      ],
+      "modals": [
+        {
+          "id": "modal_add_contact",
+          "title": "コンタクト履歴を追加",
+          "trigger_action": "add_contact_history",
+          "components": [
+            {
+              "id": "contact_type",
+              "type": "select",
+              "label": "対応種別",
+              "props": {
+                "options": [
+                  "電話",
+                  "LINE",
+                  "来校",
+                  "メール"
+                ],
+                "required": true
+              }
+            },
+            {
+              "id": "contact_date",
+              "type": "input",
+              "label": "対応日時",
+              "props": {
+                "data_type": "date",
+                "required": true
+              }
+            },
+            {
+              "id": "contact_staff",
+              "type": "select",
+              "label": "対応スタッフ",
+              "props": {
+                "required": true
+              }
+            },
+            {
+              "id": "contact_note",
+              "type": "input",
+              "label": "対応メモ",
+              "props": {
+                "data_type": "string",
+                "required": false
+              }
+            }
+          ],
+          "actions": [
+            "cancel",
+            "confirm"
+          ]
+        },
+        {
+          "id": "modal_add_task",
+          "title": "タスクを追加",
+          "trigger_action": "add_task",
+          "components": [
+            {
+              "id": "task_title",
+              "type": "input",
+              "label": "タスク名",
+              "props": {
+                "required": true
+              }
+            },
+            {
+              "id": "task_due_date",
+              "type": "input",
+              "label": "期限",
+              "props": {
+                "data_type": "date",
+                "required": true
+              }
+            },
+            {
+              "id": "task_assignee",
+              "type": "select",
+              "label": "担当者",
+              "props": {
+                "required": true
+              }
+            },
+            {
+              "id": "task_priority",
+              "type": "select",
+              "label": "優先度",
+              "props": {
+                "options": [
+                  "高",
+                  "中",
+                  "低"
+                ],
+                "required": true
+              }
+            }
+          ],
+          "actions": [
+            "cancel",
+            "confirm"
+          ]
+        },
+        {
+          "id": "modal_nba_suggestion",
+          "title": "次善アクション提案（AI）",
+          "trigger_action": "view_nba",
+          "components": [
+            {
+              "id": "nba_reason",
+              "type": "badge",
+              "label": "リスク要因（SHAP）",
+              "props": {}
+            },
+            {
+              "id": "nba_actions",
+              "type": "table",
+              "label": "提案アクション一覧",
+              "props": {
+                "columns": [
+                  "アクション",
+                  "優先度",
+                  "効果推定"
+                ]
+              }
+            }
+          ],
+          "actions": [
+            "タスク化",
+            "却下"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "add_contact_history",
+          "label": "対応履歴を追加",
+          "type": "open_modal",
+          "variant": "primary"
+        },
+        {
+          "id": "add_task",
+          "label": "タスクを追加",
+          "type": "open_modal",
+          "variant": "secondary"
+        },
+        {
+          "id": "view_nba",
+          "label": "AI提案を確認",
+          "type": "open_modal",
+          "variant": "secondary"
+        },
+        {
+          "id": "edit_household",
+          "label": "世帯情報を編集",
+          "type": "navigate",
+          "variant": "ghost"
+        }
+      ],
+      "transitions": [
+        {
+          "trigger": "edit_household",
+          "target_screen_id": "household_edit",
+          "condition": "ボタンクリック時"
+        },
+        {
+          "trigger": "members_list_row_click",
+          "target_screen_id": "student_detail",
+          "condition": "生徒行クリック時"
+        }
+      ]
+    },
+    {
+      "id": "lead_kanban",
+      "name": "カンバン式リード管理",
+      "screen_type": "list",
+      "route": "/leads",
+      "layout": "full_width",
+      "components": [
+        {
+          "id": "lead_search",
+          "type": "search_bar",
+          "label": "リード検索（氏名・電話番号・メール）",
+          "props": {
+            "placeholder": "氏名・電話番号・メールアドレスで検索",
+            "data_type": "string"
+          }
+        },
+        {
+          "id": "lead_filter",
+          "type": "filter_panel",
+          "label": "絞り込みフィルター",
+          "props": {
+            "data_type": "enum",
+            "options": [
+              "ブランド",
+              "校舎",
+              "担当者",
+              "流入チャネル",
+              "期間"
+            ]
+          }
+        },
+        {
+          "id": "kanban_board",
+          "type": "tabs",
+          "label": "カンバンボード（パイプラインステージ）",
+          "props": {
+            "data_type": "enum",
+            "options": [
+              "新規リード",
+              "体験予約済",
+              "体験完了",
+              "商談中",
+              "入塾手続中",
+              "入塾確定",
+              "失注"
+            ]
+          }
+        },
+        {
+          "id": "lead_count_badge",
+          "type": "badge",
+          "label": "各ステージのリード件数",
+          "props": {
+            "data_type": "number"
+          }
+        }
+      ],
+      "modals": [
+        {
+          "id": "modal_create_lead",
+          "title": "新規リードを登録",
+          "trigger_action": "create_lead",
+          "components": [
+            {
+              "id": "lead_child_name",
+              "type": "input",
+              "label": "お子様氏名",
+              "props": {
+                "required": true,
+                "data_type": "string",
+                "placeholder": "例：山田 太郎"
+              }
+            },
+            {
+              "id": "lead_child_name_kana",
+              "type": "input",
+              "label": "お子様氏名（カナ）",
+              "props": {
+                "required": true,
+                "data_type": "string",
+                "placeholder": "例：ヤマダ タロウ"
+              }
+            },
+            {
+              "id": "lead_birthdate",
+              "type": "input",
+              "label": "生年月日",
+              "props": {
+                "required": true,
+                "data_type": "date"
+              }
+            },
+            {
+              "id": "lead_grade",
+              "type": "select",
+              "label": "学年",
+              "props": {
+                "required": true,
+                "options": [
+                  "未就学（2歳）",
+                  "未就学（3歳）",
+                  "未就学（4歳）",
+                  "未就学（5歳）",
+                  "未就学（6歳）",
+                  "小1",
+                  "小2",
+                  "小3",
+                  "小4",
+                  "小5",
+                  "小6",
+                  "中1",
+                  "中2",
+                  "中3",
+                  "高1",
+                  "高2",
+                  "高3"
+                ]
+              }
+            },
+            {
+              "id": "lead_parent_name",
+              "type": "input",
+              "label": "保護者氏名",
+              "props": {
+                "required": true,
+                "data_type": "string",
+                "placeholder": "例：山田 花子"
+              }
+            },
+            {
+              "id": "lead_phone",
+              "type": "input",
+              "label": "電話番号",
+              "props": {
+                "required": true,
+                "data_type": "string",
+                "placeholder": "例：090-0000-0000",
+                "validation": "日本の電話番号形式"
+              }
+            },
+            {
+              "id": "lead_email",
+              "type": "input",
+              "label": "メールアドレス",
+              "props": {
+                "required": false,
+                "data_type": "string",
+                "placeholder": "例：yamada@example.com",
+                "validation": "メール形式"
+              }
+            },
+            {
+              "id": "lead_brand",
+              "type": "select",
+              "label": "希望ブランド",
+              "props": {
+                "required": true,
+                "options": [
+                  "Sunnyside",
+                  "Kids A+（J PREP Kids）",
+                  "J PREP"
+                ]
+              }
+            },
+            {
+              "id": "lead_campus",
+              "type": "select",
+              "label": "希望校舎",
+              "props": {
+                "required": true
+              }
+            },
+            {
+              "id": "lead_channel",
+              "type": "select",
+              "label": "流入チャネル",
+              "props": {
+                "required": true,
+                "options": [
+                  "Webサイト",
+                  "LINE",
+                  "電話",
+                  "紹介",
+                  "チラシ",
+                  "SNS",
+                  "その他"
+                ]
+              }
+            },
+            {
+              "id": "lead_note",
+              "type": "input",
+              "label": "備考",
+              "props": {
+                "required": false,
+                "data_type": "string"
+              }
+            }
+          ],
+          "actions": [
+            "cancel",
+            "confirm"
+          ]
+        },
+        {
+          "id": "modal_duplicate_check",
+          "title": "重複リードの確認",
+          "trigger_action": "duplicate_detected",
+          "components": [
+            {
+              "id": "dup_comparison",
+              "type": "table",
+              "label": "既存リードとの比較",
+              "props": {
+                "columns": [
+                  "項目",
+                  "新規入力値",
+                  "既存データ"
+                ]
+              }
+            },
+            {
+              "id": "dup_confidence",
+              "type": "badge",
+              "label": "一致スコア",
+              "props": {}
+            }
+          ],
+          "actions": [
+            "既存リードに統合",
+            "新規として登録",
+            "cancel"
+          ]
+        },
+        {
+          "id": "modal_move_stage",
+          "title": "ステージを変更",
+          "trigger_action": "move_stage",
+          "components": [
+            {
+              "id": "target_stage",
+              "type": "select",
+              "label": "移動先ステージ",
+              "props": {
+                "required": true
+              }
+            },
+            {
+              "id": "move_reason",
+              "type": "input",
+              "label": "変更理由・メモ",
+              "props": {
+                "required": false
+              }
+            }
+          ],
+          "actions": [
+            "cancel",
+            "confirm"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "create_lead",
+          "label": "新規リードを登録",
+          "type": "open_modal",
+          "variant": "primary"
+        },
+        {
+          "id": "export_leads",
+          "label": "CSVエクスポート",
+          "type": "export",
+          "variant": "ghost"
+        }
+      ],
+      "transitions": [
+        {
+          "trigger": "kanban_card_click",
+          "target_screen_id": "household_360",
+          "condition": "カード名クリック時"
+        },
+        {
+          "trigger": "confirm（modal_create_lead）",
+          "target_screen_id": "household_360",
+          "condition": "登録成功時"
+        }
+      ]
+    },
+    {
+      "id": "trial_enrollment",
+      "name": "体験・入塾手続管理",
+      "screen_type": "list",
+      "route": "/trials",
+      "layout": "sidebar_with_header",
+      "components": [
+        {
+          "id": "trial_search",
+          "type": "search_bar",
+          "label": "体験予約検索",
+          "props": {
+            "placeholder": "お子様氏名・保護者名・電話番号で検索",
+            "data_type": "string"
+          }
+        },
+        {
+          "id": "trial_filter",
+          "type": "filter_panel",
+          "label": "フィルター",
+          "props": {
+            "data_type": "enum",
+            "options": [
+              "ブランド",
+              "校舎",
+              "体験日",
+              "ステータス（予約済・完了・キャンセル）",
+              "フォロー状況"
+            ]
+          }
+        },
+        {
+          "id": "trial_table",
+          "type": "table",
+          "label": "体験予約一覧",
+          "props": {
+            "columns": [
+              "お子様氏名",
+              "学年",
+              "保護者氏名",
+              "ブランド",
+              "校舎",
+              "体験日時",
+              "ステータス",
+              "Day0タスク",
+              "Day2タスク",
+              "Day5タスク",
+              "担当者",
+              "操作"
+            ],
+            "data_type": "string"
+          }
+        },
+        {
+          "id": "workflow_status_badges",
+          "type": "badge",
+          "label": "自動フォローワークフロー進捗（Day0/2/5）",
+          "props": {
+            "data_type": "enum",
+            "options": [
+              "未実施",
+              "自動送信済",
+              "完了",
+              "スキップ"
+            ]
+          }
+        },
+        {
+          "id": "trial_pagination",
+          "type": "pagination",
+          "label": "ページネーション",
+          "props": {}
+        }
+      ],
+      "modals": [
+        {
+          "id": "modal_create_trial",
+          "title": "体験予約を登録",
+          "trigger_action": "create_trial",
+          "components": [
+            {
+              "id": "trial_household",
+              "type": "input",
+              "label": "世帯（リード）",
+              "props": {
+                "required": true,
+                "placeholder": "世帯名・氏名で検索"
+              }
+            },
+            {
+              "id": "trial_brand",
+              "type": "select",
+              "label": "ブランド",
+              "props": {
+                "required": true,
+                "options": [
+                  "Sunnyside",
+                  "Kids A+",
+                  "J PREP"
+                ]
+              }
+            },
+            {
+              "id": "trial_campus",
+              "type": "select",
+              "label": "校舎",
+              "props": {
+                "required": true
+              }
+            },
+            {
+              "id": "trial_date",
+              "type": "input",
+              "label": "体験日",
+              "props": {
+                "required": true,
+                "data_type": "date"
+              }
+            },
+            {
+              "id": "trial_time",
+              "type": "select",
+              "label": "体験時間帯",
+              "props": {
+                "required": true
+              }
+            },
+            {
+              "id": "trial_staff",
+              "type": "select",
+              "label": "担当スタッフ",
+              "props": {
+                "required": true
+              }
+            },
+            {
+              "id": "trial_note",
+              "type": "input",
+              "label": "備考",
+              "props": {
+                "required": false
+              }
+            }
+          ],
+          "actions": [
+            "cancel",
+            "confirm"
+          ]
+        },
+        {
+          "id": "modal_enrollment_procedure",
+          "title": "入塾手続きを開始",
+          "trigger_action": "start_enrollment",
+          "components": [
+            {
+              "id": "enroll_plan",
+              "type": "select",
+              "label": "受講コース",
+              "props": {
+                "required": true
+              }
+            },
+            {
+              "id": "enroll_start_month",
+              "type": "input",
+              "label": "受講開始月",
+              "props": {
+                "required": true,
+                "data_type": "date"
+              }
+            },
+            {
+              "id": "enroll_payment_method",
+              "type": "select",
+              "label": "支払方法",
+              "props": {
+                "required": true,
+                "options": [
+                  "クレジットカード",
+                  "口座振替",
+                  "現金"
+                ]
+              }
+            },
+            {
+              "id": "enroll_contract_doc",
+              "type": "input",
+              "label": "契約書類",
+              "props": {
+                "data_type": "string",
+                "placeholder": "書類確認状況"
+              }
+            }
+          ],
+          "actions": [
+            "cancel",
+            "confirm"
+          ]
+        },
+        {
+          "id": "modal_lost_reason",
+          "title": "失注理由の記録",
+          "trigger_action": "mark_as_lost",
+          "components": [
+            {
+              "id": "lost_reason",
+              "type": "select",
+              "label": "失注理由",
+              "props": {
+                "required": true,
+                "options": [
+                  "料金・費用面",
+                  "スケジュール合わず",
+                  "他塾に決定",
+                  "子どもの意向",
+                  "保護者の意向",
+                  "その他"
+                ]
+              }
+            },
+            {
+              "id": "lost_detail",
+              "type": "input",
+              "label": "詳細コメント",
+              "props": {
+                "required": false
+              }
+            }
+          ],
+          "actions": [
+            "cancel",
+            "confirm"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "create_trial",
+          "label": "体験予約を登録",
+          "type": "open_modal",
+          "variant": "primary"
+        },
+        {
+          "id": "bulk_send_line",
+          "label": "LINEメッセージ一括送信",
+          "type": "api_call",
+          "variant": "secondary"
+        },
+        {
+          "id": "export_trials",
+          "label": "エクスポート",
+          "type": "export",
+          "variant": "ghost"
+        }
+      ],
+      "transitions": [
+        {
+          "trigger": "trial_table_row_click",
+          "target_screen_id": "household_360",
+          "condition": "行クリック時"
+        },
+        {
+          "trigger": "confirm（modal_enrollment_procedure）",
+          "target_screen_id": "household_360",
+          "condition": "入塾手続き完了時"
+        }
+      ]
+    },
+    {
+      "id": "attendance",
+      "name": "出席・振替管理",
+      "screen_type": "list",
+      "route": "/attendance",
+      "layout": "sidebar_with_header",
+      "components": [
+        {
+          "id": "attendance_filter",
+          "type": "filter_panel",
+          "label": "フィルター",
+          "props": {
+            "data_type": "enum",
+            "options": [
+              "ブランド",
+              "校舎",
+              "クラス",
+              "日付",
+              "ステータス（出席・欠席・振替待ち・振替済）"
+            ]
+          }
+        },
+        {
+          "id": "attendance_table",
+          "type": "table",
+          "label": "出席管理テーブル",
+          "props": {
+            "columns": [
+              "生徒名",
+              "ブランド",
+              "校舎",
+              "クラス",
+              "受講日",
+              "ステータス",
+              "欠席回数（累計）",
+              "振替日",
+              "担当講師",
+              "操作"
+            ],
+            "data_type": "string"
+          }
+        },
+        {
+          "id": "absence_alert_badge",
+          "type": "badge",
+          "label": "欠席超過アラート",
+          "props": {
+            "data_type": "enum",
+            "options": [
+              "要確認",
+              "自動リマインド送信済"
+            ]
+          }
+        },
+        {
+          "id": "attendance_pagination",
+          "type": "pagination",
+          "label": "ページネーション",
+          "props": {}
+        }
+      ],
+      "modals": [
+        {
+          "id": "modal_record_absence",
+          "title": "欠席・振替を記録",
+          "trigger_action": "record_absence",
+          "components": [
+            {
+              "id": "absence_student",
+              "type": "input",
+              "label": "生徒名",
+              "props": {
+                "required": true
+              }
+            },
+            {
+              "id": "absence_date",
+              "type": "input",
+              "label": "欠席日",
+              "props": {
+                "required": true,
+                "data_type": "date"
+              }
+            },
+            {
+              "id": "absence_reason",
+              "type": "select",
+              "label": "欠席理由",
+              "props": {
+                "options": [
+                  "体調不良",
+                  "学校行事",
+                  "家庭の都合",
+                  "その他"
+                ]
+              }
+            },
+            {
+              "id": "makeup_date",
+              "type": "input",
+              "label": "振替希望日",
+              "props": {
+                "required": false,
+                "data_type": "date"
+              }
+            },
+            {
+              "id": "absence_note",
+              "type": "input",
+              "label": "備考",
+              "props": {
+                "required": false
+              }
+            }
+          ],
+          "actions": [
+            "cancel",
+            "confirm"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "record_absence",
+          "label": "欠席・振替を記録",
+          "type": "open_modal",
+          "variant": "primary"
+        },
+        {
+          "id": "send_reminder",
+          "label": "リマインダーを送信",
+          "type": "api_call",
+          "variant": "secondary"
+        },
+        {
+          "id": "export_attendance",
+          "label": "エクスポート",
+          "type": "export",
+          "variant": "ghost"
+        }
+      ],
+      "transitions": [
+        {
+          "trigger": "attendance_table_row_click",
+          "target_screen_id": "household_360",
+          "condition": "生徒名クリック時"
+        }
+      ]
+    },
+    {
+      "id": "churn_prediction",
+      "name": "退塾予兆検知・次善アクション（NBA）",
+      "screen_type": "list",
+      "route": "/churn",
+      "layout": "sidebar_with_header",
+      "components": [
+        {
+          "id": "churn_risk_summary",
+          "type": "kpi_card",
+          "label": "リスク別生徒数サマリー（高・中・低）",
+          "props": {
+            "data_type": "number",
+            "options": [
+              "高リスク",
+              "中リスク",
+              "低リスク"
+            ]
+          }
+        },
+        {
+          "id": "churn_filter",
+          "type": "filter_panel",
+          "label": "フィルター",
+          "props": {
+            "data_type": "enum",
+            "options": [
+              "リスクレベル",
+              "ブランド",
+              "校舎",
+              "担当スタッフ",
+              "NBA未対応のみ"
+            ]
+          }
+        },
+        {
+          "id": "churn_table",
+          "type": "table",
+          "label": "退塾リスク一覧",
+          "props": {
+            "columns": [
+              "生徒名",
+              "世帯",
+              "ブランド",
+              "校舎",
+              "リスクスコア",
+              "主要因（SHAP Top3）",
+              "NBA提案",
+              "対応状況",
+              "担当者",
+              "操作"
+            ],
+            "data_type": "string"
+          }
+        },
+        {
+          "id": "shap_chart",
+          "type": "chart",
+          "label": "リスク要因の重要度（SHAPウォーターフォール）",
+          "props": {
+            "data_type": "number",
+            "options": [
+              "個別生徒ドリルダウン"
+            ]
+          }
+        },
+        {
+          "id": "churn_pagination",
+          "type": "pagination",
+          "label": "ページネーション",
+          "props": {}
+        }
+      ],
+      "modals": [
+        {
+          "id": "modal_nba_detail",
+          "title": "次善アクション詳細（AI提案）",
+          "trigger_action": "view_nba_detail",
+          "components": [
+            {
+              "id": "nba_risk_score",
+              "type": "badge",
+              "label": "リスクスコア",
+              "props": {}
+            },
+            {
+              "id": "nba_shap_factors",
+              "type": "table",
+              "label": "主要リスク要因（SHAP解説）",
+              "props": {
+                "columns": [
+                  "要因名",
+                  "影響度",
+                  "現在値",
+                  "改善ヒント"
+                ]
+              }
+            },
+            {
+              "id": "nba_action_list",
+              "type": "table",
+              "label": "提案アクション",
+              "props": {
+                "columns": [
+                  "アクション内容",
+                  "優先度",
+                  "期待効果"
+                ]
+              }
+            }
+          ],
+          "actions": [
+            "タスクとして登録",
+            "LINEメッセージを送信",
+            "却下",
+            "cancel"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "view_nba_detail",
+          "label": "NBA詳細を見る",
+          "type": "open_modal",
+          "variant": "primary"
+        },
+        {
+          "id": "bulk_task_create",
+          "label": "選択した生徒にタスクを一括作成",
+          "type": "api_call",
+          "variant": "secondary"
+        },
+        {
+          "id": "export_churn",
+          "label": "エクスポート",
+          "type": "export",
+          "variant": "ghost"
+        }
+      ],
+      "transitions": [
+        {
+          "trigger": "churn_table_row_name_click",
+          "target_screen_id": "household_360",
+          "condition": "生徒名クリック時"
+        }
+      ]
+    },
+    {
+      "id": "rag_knowledge",
+      "name": "RAGナレッジ検索",
+      "screen_type": "list",
+      "route": "/knowledge",
+      "layout": "centered_form",
+      "components": [
+        {
+          "id": "rag_search_input",
+          "type": "search_bar",
+          "label": "ナレッジ検索（自然言語で質問）",
+          "props": {
+            "placeholder": "例：退塾を申し出た保護者にどう対応すればよいですか？",
+            "data_type": "string",
+            "required": true
+          }
+        },
+        {
+          "id": "rag_result_panel",
+          "type": "tabs",
+          "label": "検索結果・回答表示",
+          "props": {
+            "options": [
+              "AI回答",
+              "参照ドキュメント（出典）",
+              "関連Q&A"
+            ]
+          }
+        },
+        {
+          "id": "rag_source_badge",
+          "type": "badge",
+          "label": "引用元ドキュメント名・ページ番号",
+          "props": {
+            "data_type": "string"
+          }
+        },
+        {
+          "id": "rag_feedback",
+          "type": "button",
+          "label": "回答フィードバック（役立った・役立たなかった）",
+          "props": {}
+        },
+        {
+          "id": "rag_history",
+          "type": "table",
+          "label": "検索履歴",
+          "props": {
+            "columns": [
+              "質問内容",
+              "検索日時",
+              "担当者"
+            ]
+          }
+        }
+      ],
+      "modals": [],
+      "actions": [
+        {
+          "id": "submit_rag_query",
+          "label": "検索する",
+          "type": "api_call",
+          "variant": "primary"
+        },
+        {
+          "id": "clear_search",
+          "label": "クリア",
+          "type": "filter",
+          "variant": "ghost"
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "line_chat",
+      "name": "LINEチャット連携",
+      "screen_type": "list",
+      "route": "/line-chat",
+      "layout": "split_pane",
+      "components": [
+        {
+          "id": "line_contact_list",
+          "type": "table",
+          "label": "LINEコンタクト一覧（左ペイン）",
+          "props": {
+            "columns": [
+              "保護者名・生徒名",
+              "世帯",
+              "校舎",
+              "最終メッセージ日時",
+              "未読数",
+              "対応状況"
+            ],
+            "data_type": "string"
+          }
+        },
+        {
+          "id": "line_chat_window",
+          "type": "tabs",
+          "label": "チャット画面（右ペイン）",
+          "props": {
+            "options": [
+              "チャット履歴",
+              "世帯情報サマリー",
+              "タスク・メモ"
+            ]
+          }
+        },
+        {
+          "id": "line_message_input",
+          "type": "input",
+          "label": "メッセージ入力欄",
+          "props": {
+            "placeholder": "メッセージを入力...",
+            "data_type": "string"
+          }
+        },
+        {
+          "id": "line_template_select",
+          "type": "select",
+          "label": "定型文テンプレート選択",
+          "props": {
+            "options": [
+              "体験リマインド",
+              "入塾おめでとう",
+              "欠席リマインド",
+              "保護者面談のご案内",
+              "カスタム"
+            ]
+          }
+        },
+        {
+          "id": "line_status_filter",
+          "type": "filter_panel",
+          "label": "対応状況フィルター",
+          "props": {
+            "options": [
+              "全て",
+              "未対応",
+              "対応中",
+              "対応済"
+            ]
+          }
+        }
+      ],
+      "modals": [
+        {
+          "id": "modal_link_household",
+          "title": "世帯と紐付け",
+          "trigger_action": "link_to_household",
+          "components": [
+            {
+              "id": "link_search",
+              "type": "input",
+              "label": "世帯・保護者名を検索",
+              "props": {
+                "required": true
+              }
+            },
+            {
+              "id": "link_result",
+              "type": "table",
+              "label": "候補一覧",
+              "props": {
+                "columns": [
+                  "世帯名",
+                  "保護者名",
+                  "校舎",
+                  "在籍ブランド"
+                ]
+              }
+            }
+          ],
+          "actions": [
+            "cancel",
+            "confirm"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "send_line_message",
+          "label": "送信",
+          "type": "api_call",
+          "variant": "primary"
+        },
+        {
+          "id": "link_to_household",
+          "label": "世帯に紐付ける",
+          "type": "open_modal",
+          "variant": "secondary"
+        },
+        {
+          "id": "mark_as_resolved",
+          "label": "対応済みにする",
+          "type": "api_call",
+          "variant": "ghost"
+        }
+      ],
+      "transitions": [
+        {
+          "trigger": "line_contact_list_row_click",
+          "target_screen_id": "household_360",
+          "condition": "世帯名クリック時"
+        }
+      ]
+    },
+    {
+      "id": "household_list",
+      "name": "世帯一覧",
+      "screen_type": "list",
+      "route": "/households",
+      "layout": "sidebar_with_header",
+      "components": [
+        {
+          "id": "household_search",
+          "type": "search_bar",
+          "label": "世帯検索（世帯名・保護者名・電話番号）",
+          "props": {
+            "placeholder": "世帯名・保護者名・電話番号で検索",
+            "data_type": "string"
+          }
+        },
+        {
+          "id": "household_filter",
+          "type": "filter_panel",
+          "label": "絞り込みフィルター",
+          "props": {
+            "data_type": "enum",
+            "options": [
+              "ブランド",
+              "校舎",
+              "在籍ステータス",
+              "退塾リスク",
+              "生徒数（世帯内）"
+            ]
+          }
+        },
+        {
+          "id": "household_table",
+          "type": "table",
+          "label": "世帯一覧テーブル",
+          "props": {
+            "columns": [
+              "世帯名",
+              "保護者名",
+              "在籍ブランド",
+              "在籍生徒数",
+              "在籍校舎",
+              "退塾リスク",
+              "最終コンタクト日",
+              "担当者",
+              "操作"
+            ],
+            "data_type": "string"
+          }
+        },
+        {
+          "id": "household_pagination",
+          "type": "pagination",
+          "label": "ページネーション",
+          "props": {}
+        }
+      ],
+      "modals": [
+        {
+          "id": "modal_create_household",
+          "title": "世帯を新規作成",
+          "trigger_action": "create_household",
+          "components": [
+            {
+              "id": "hh_name",
+              "type": "input",
+              "label": "世帯名（姓）",
+              "props": {
+                "required": true,
+                "data_type": "string",
+                "placeholder": "例：山田"
+              }
+            },
+            {
+              "id": "hh_name_kana",
+              "type": "input",
+              "label": "世帯名（カナ）",
+              "props": {
+                "required": true,
+                "data_type": "string"
+              }
+            },
+            {
+              "id": "hh_parent1_name",
+              "type": "input",
+              "label": "保護者1氏名",
+              "props": {
+                "required": true,
+                "data_type": "string"
+              }
+            },
+            {
+              "id": "hh_parent1_phone",
+              "type": "input",
+              "label": "保護者1電話番号",
+              "props": {
+                "required": true,
+                "data_type": "string",
+                "validation": "日本の電話番号形式"
+              }
+            },
+            {
+              "id": "hh_parent1_email",
+              "type": "input",
+              "label": "保護者1メールアドレス",
+              "props": {
+                "required": false,
+                "data_type": "string",
+                "validation": "メール形式"
+              }
+            },
+            {
+              "id": "hh_parent2_name",
+              "type": "input",
+              "label": "保護者2氏名",
+              "props": {
+                "required": false,
+                "data_type": "string"
+              }
+            },
+            {
+              "id": "hh_address",
+              "type": "input",
+              "label": "住所",
+              "props": {
+                "required": false,
+                "data_type": "string"
+              }
+            },
+            {
+              "id": "hh_note",
+              "type": "input",
+              "label": "備考",
+              "props": {
+                "required": false
+              }
+            }
+          ],
+          "actions": [
+            "cancel",
+            "confirm"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "create_household",
+          "label": "世帯を新規作成",
+          "type": "open_modal",
+          "variant": "primary"
+        },
+        {
+          "id": "export_households",
+          "label": "エクスポート",
+          "type": "export",
+          "variant": "ghost"
+        }
+      ],
+      "transitions": [
+        {
+          "trigger": "household_table_row_click",
+          "target_screen_id": "household_360",
+          "condition": "世帯名クリック時"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "name": "システム設定",
+      "screen_type": "settings",
+      "route": "/settings",
+      "layout": "sidebar_with_header",
+      "components": [
+        {
+          "id": "settings_tabs",
+          "type": "tabs",
+          "label": "設定カテゴリ",
+          "props": {
+            "options": [
+              "ユーザー管理",
+              "ロール・権限（RBAC）",
+              "校舎・ブランド管理",
+              "LINE連携設定",
+              "通知設定",
+              "監査ログ",
+              "データインポート"
+            ]
+          }
+        },
+        {
+          "id": "user_table",
+          "type": "table",
+          "label": "ユーザー一覧",
+          "props": {
+            "columns": [
+              "氏名",
+              "メールアドレス",
+              "ロール",
+              "所属校舎",
+              "最終ログイン",
+              "ステータス",
+              "操作"
+            ]
+          }
+        },
+        {
+          "id": "audit_log_table",
+          "type": "table",
+          "label": "PII閲覧・マスキング解除監査ログ",
+          "props": {
+            "columns": [
+              "操作日時",
+              "操作者",
+              "操作種別",
+              "対象データ",
+              "IPアドレス",
+              "改ざん検証ハッシュ"
+            ]
+          }
+        }
+      ],
+      "modals": [
+        {
+          "id": "modal_invite_user",
+          "title": "ユーザーを招待",
+          "trigger_action": "invite_user",
+          "components": [
+            {
+              "id": "invite_email",
+              "type": "input",
+              "label": "メールアドレス",
+              "props": {
+                "required": true,
+                "data_type": "string",
+                "validation": "メール形式"
+              }
+            },
+            {
+              "id": "invite_role",
+              "type": "select",
+              "label": "ロール",
+              "props": {
+                "required": true,
+                "options": [
+                  "校舎スタッフ",
+                  "講師",
+                  "校舎管理者（校舎長・受付）",
+                  "経営層"
+                ]
+              }
+            },
+            {
+              "id": "invite_campus",
+              "type": "select",
+              "label": "所属校舎",
+              "props": {
+                "required": true
+              }
+            },
+            {
+              "id": "invite_brand",
+              "type": "select",
+              "label": "所属ブランド",
+              "props": {
+                "required": true,
+                "options": [
+                  "Sunnyside",
+                  "Kids A+",
+                  "J PREP"
+                ]
+              }
+            }
+          ],
+          "actions": [
+            "cancel",
+            "confirm（招待メールを送信）"
+          ]
+        },
+        {
+          "id": "modal_import_data",
+          "title": "Excelデータインポート",
+          "trigger_action": "import_data",
+          "components": [
+            {
+              "id": "import_file",
+              "type": "input",
+              "label": "ファイルをアップロード（.xlsx, .csv）",
+              "props": {
+                "required": true,
+                "data_type": "string"
+              }
+            },
+            {
+              "id": "import_brand",
+              "type": "select",
+              "label": "対象ブランド",
+              "props": {
+                "required": true
+              }
+            },
+            {
+              "id": "import_campus",
+              "type": "select",
+              "label": "対象校舎",
+              "props": {
+                "required": true
+              }
+            },
+            {
+              "id": "import_preview",
+              "type": "table",
+              "label": "プレビュー（先頭10件）",
+              "props": {}
+            }
+          ],
+          "actions": [
+            "cancel",
+            "インポート実行"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "invite_user",
+          "label": "ユーザーを招待",
+          "type": "open_modal",
+          "variant": "primary"
+        },
+        {
+          "id": "import_data",
+          "label": "データをインポート",
+          "type": "open_modal",
+          "variant": "secondary"
+        },
+        {
+          "id": "export_audit_log",
+          "label": "監査ログをエクスポート",
+          "type": "export",
+          "variant": "ghost"
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "id": "login",
+      "name": "ログイン画面",
+      "screen_type": "auth",
+      "route": "/login",
+      "layout": "centered_form",
+      "components": [
+        {
+          "id": "login_logo",
+          "type": "badge",
+          "label": "J PREP CRM × AI Platform ロゴ",
+          "props": {}
+        },
+        {
+          "id": "login_email",
+          "type": "input",
+          "label": "メールアドレス",
+          "props": {
+            "required": true,
+            "data_type": "string",
+            "placeholder": "example@jprep.jp",
+            "validation": "メール形式"
+          }
+        },
+        {
+          "id": "login_password",
+          "type": "input",
+          "label": "パスワード",
+          "props": {
+            "required": true,
+            "data_type": "string",
+            "placeholder": "パスワードを入力",
+            "validation": "8文字以上"
+          }
+        },
+        {
+          "id": "login_remember",
+          "type": "checkbox",
+          "label": "ログイン状態を保持する",
+          "props": {}
+        }
+      ],
+      "modals": [],
+      "actions": [
+        {
+          "id": "submit_login",
+          "label": "ログイン",
+          "type": "submit",
+          "variant": "primary"
+        },
+        {
+          "id": "forgot_password",
+          "label": "パスワードを忘れた方はこちら",
+          "type": "navigate",
+          "variant": "ghost"
+        }
+      ],
+      "transitions": [
+        {
+          "trigger": "submit_login",
+          "target_screen_id": "dashboard",
+          "condition": "認証成功時"
+        }
+      ]
+    }
+  ]
+}
